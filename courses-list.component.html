@@ -1,0 +1,77 @@
+<div class="container-fluid mt-3">
+  <div class="row">
+    <!-- Courses Section -->
+    <main class="col-md-9">
+      <input type="text" placeholder="Search for a course" [(ngModel)]="searchText"
+             class="form-control mb-4" />
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" *ngFor="let course of courses | courseFilter:filter:searchText">
+          <div class="card h-100 shadow-sm">
+            
+            <!-- Course Image -->
+            <img *ngIf="course.coverImageURL"
+                 [src]="course.coverImageURL"
+                 class="card-img-top"
+                 alt="{{ course.title }}" />
+
+            <div class="card-body">
+              <h5 class="card-title">{{ course.title }}</h5>
+              <p class="card-text mb-1"><strong>Category:</strong> {{ course.category }}</p>
+              <p class="card-text mb-1"><strong>Level:</strong> {{ course.level }}</p>
+              <p class="card-text mb-1"><strong>Language:</strong> {{ course.language }}</p>
+              <p class="card-text mb-1"><strong>Duration:</strong> {{ course.duration }} hours</p>
+
+              <p class="card-text mb-1" *ngIf="course.free">
+                <span class="badge bg-success">Free</span>
+              </p>
+              <p class="card-text mb-1" *ngIf="!course.free">
+                <span class="badge bg-primary">Price: ${{ course.price }}</span>
+              </p>
+
+              <p class="card-text"><strong>Rating:</strong> ⭐ {{ course.rating }}/5</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    Sidebar Filter (Right Side)
+    <aside class="col-md-3 sidebar bg-light p-3">
+      <h5 class="mb-3">Filter Courses</h5>
+
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select class="form-select" [(ngModel)]="filter.category">
+          <option value="">All</option>
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Level</label>
+        <select class="form-select" [(ngModel)]="filter.level">
+          <option value="">All</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Language</label>
+        <select class="form-select" [(ngModel)]="filter.language">
+          <option value="">All</option>
+          <option value="English">English</option>
+          <option value="Arabic">Arabic</option>
+        </select>
+      </div>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" [(ngModel)]="filter.free" id="freeOnly">
+        <label class="form-check-label" for="freeOnly">Free Only</label>
+      </div>
+    </aside>
+  </div>
+</div>
